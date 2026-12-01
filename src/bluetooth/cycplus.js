@@ -26,7 +26,12 @@ export async function connectCycplus(onSample, onDisconnect, onError = () => {},
     await characteristic.startNotifications();
   };
   try { await connect(); }
-  catch (error) { device.removeEventListener('gattserverdisconnected', handleDisconnect); throw error; }
+  catch (error) {
+    if (characteristic) characteristic.removeEventListener('characteristicvaluechanged', handleValue);
+    device.removeEventListener('gattserverdisconnected', handleDisconnect);
+    if (device.gatt?.connected) device.gatt.disconnect();
+    throw error;
+  }
   return {
     deviceId: device.id,
     deviceName: device.name || 'CYCPLUS S3',

@@ -25,3 +25,19 @@ test('reconnection sets a new wheel baseline without counting missed rotations',
   s=applyWheelSample(s,'a',{cumulativeRevolutions:20,eventTimeTicks:3000});
   assert.equal(s.riders[0].distanceMm,0);
 });
+test('disconnected riders ignore late packets', () => {
+  let s=createRace({lapDistanceM:100,lapCount:1},[{id:'a',name:'Ana',circumferenceMm:2300}]);
+  s=setRiderConnected(s,'a',false);
+  s=applyWheelSample(s,'a',{cumulativeRevolutions:10,eventTimeTicks:1000});
+  assert.equal(s.riders[0].distanceMm,0);
+  assert.equal(s.riders[0].connected,false);
+});
+test('resynchronizes after a long packet gap without granting missed distance', () => {
+  let s=createRace({lapDistanceM:1000,lapCount:1},[{id:'a',name:'Ana',circumferenceMm:2300}]);
+  s=applyWheelSample(s,'a',{cumulativeRevolutions:0,eventTimeTicks:0});
+  s=applyWheelSample(s,'a',{cumulativeRevolutions:150,eventTimeTicks:1000});
+  s=applyWheelSample(s,'a',{cumulativeRevolutions:151,eventTimeTicks:2024});
+  assert.equal(s.riders[0].distanceMm,0);
+  s=applyWheelSample(s,'a',{cumulativeRevolutions:152,eventTimeTicks:3048});
+  assert.equal(s.riders[0].distanceMm,2300);
+});

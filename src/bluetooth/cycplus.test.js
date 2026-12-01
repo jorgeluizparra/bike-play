@@ -49,3 +49,9 @@ test('prevents assigning one sensor to two cyclists', async () => {
   await assert.rejects(connectCycplus(() => {}, () => {}, () => {}, fake.bluetooth, ['sensor-1']), /outro ciclista/);
   assert.equal(fake.device.gatt.connected,false);
 });
+test('disconnects if service discovery fails after pairing', async () => {
+  let connected=false, disconnected=false;
+  const device={id:'bad',addEventListener(){},removeEventListener(){},gatt:{get connected(){return connected},connect:async()=>{connected=true;return {getPrimaryService:async()=>{throw new Error('missing CSC')}}},disconnect:()=>{connected=false;disconnected=true}}};
+  await assert.rejects(connectCycplus(()=>{},()=>{},()=>{},{requestDevice:async()=>device}),/missing CSC/);
+  assert.equal(disconnected,true);
+});

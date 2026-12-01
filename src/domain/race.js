@@ -7,7 +7,7 @@ export function createRace(config, riders) {
     lapDistanceMm: config.lapDistanceM * 1000,
     lapCount: config.lapCount,
     winnerId: null,
-    riders: riders.map(r => ({ ...r, distanceMm: 0, speedKmh: 0, lastSample: null, connected: true })),
+    riders: riders.map(r => ({ ...r, distanceMm: 0, speedKmh: 0, lastSample: null, rejectedSample: null, connected: true })),
   };
 }
 
@@ -15,14 +15,20 @@ export function applyWheelSample(state, riderId, sample) {
   if (state.winnerId) return state;
   const riders = state.riders.map(r => {
     if (r.id !== riderId) return r;
+    if (!r.connected) return r;
     if (!r.lastSample) return { ...r, lastSample: sample, connected: true };
     const delta = advanceWheel(r.lastSample, sample, r.circumferenceMm);
-    return { ...r, lastSample: delta.distanceMm ? sample : r.lastSample, distanceMm: r.distanceMm + delta.distanceMm, speedKmh: delta.speedKmh, connected: true };
+    if (delta.distanceMm) return { ...r, lastSample: sample, rejectedSample: null, distanceMm: r.distanceMm + delta.distanceMm, speedKmh: delta.speedKmh };
+    if (sample.cumulativeRevolutions === r.lastSample.cumulativeRevolutions) return { ...r, speedKmh: 0 };
+    if (r.rejectedSample && advanceWheel(r.rejectedSample, sample, r.circumferenceMm).distanceMm) {
+      return { ...r, lastSample: sample, rejectedSample: null, speedKmh: 0 };
+    }
+    return { ...r, rejectedSample: sample, speedKmh: 0 };
   });
   const rider = riders.find(r => r.id === riderId);
   return { ...state, riders, winnerId: rider && rider.distanceMm >= state.lapDistanceMm * state.lapCount ? riderId : null };
 }
 
 export function setRiderConnected(state, riderId, connected) {
-  return { ...state, riders: state.riders.map(r => r.id === riderId ? { ...r, connected, speedKmh: 0, lastSample: null } : r) };
+  return { ...state, riders: state.riders.map(r => r.id === riderId ? { ...r, connected, speedKmh: 0, lastSample: null, rejectedSample: null } : r) };
 }

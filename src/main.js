@@ -11,6 +11,7 @@ let riders = [{ id: crypto.randomUUID(), name: saved.riders?.[0]?.name || '', ci
 let race = null;
 let stage = 'setup';
 let countdown = 3;
+let pairing = false;
 let lastReceived = new Map();
 
 const esc = value => String(value).replace(/[&<>"']/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
@@ -21,7 +22,7 @@ function setupHtml() {
   return `<main class="shell"><header class="topbar"><div class="brand"><span class="brand-icon">↗</span><span>BIKE<span class="accent">PLAY</span></span></div><span class="top-note">CORRIDA LOCAL · ATÉ 3 BIKES</span></header>
     <section class="hero"><div class="eyebrow"><span class="live-dot"></span> PREPARE A LARGADA</div><h1>A pista espera por <em>vocês.</em></h1><p>Conecte os sensores, ajuste o desafio e veja cada pedalada virar distância na pista.</p></section>
     <div class="setup-grid"><section class="panel riders-panel"><div class="panel-heading"><div><span class="step">01</span><h2>Ciclistas</h2></div><span class="meta">${riders.length} / 3</span></div>
-      <div class="rider-list">${riders.map((r,i) => `<article class="rider-card" style="--rider:${colors[i]}"><div class="rider-number">0${i+1}</div><div class="rider-fields"><label>Nome do ciclista<input data-id="${r.id}" data-field="name" maxlength="24" placeholder="Ex.: Ana" value="${esc(r.name)}"></label><label>Circunferência da roda <span>mm</span><input data-id="${r.id}" data-field="circumferenceMm" type="number" min="1000" max="4000" step="1" value="${r.circumferenceMm}"></label></div><div class="connection"><span class="status ${r.connection?.connected ? (r.hasData ? 'ok':'waiting') : 'off'}">${r.connection?.connected ? (r.hasData ? '● Pronto':'● Aguardando pedalada') : '○ Desconectado'}</span><button class="small-btn" data-action="${r.connection ? 'reconnect':'connect'}" data-id="${r.id}">${r.connection?.connected ? 'Conectado' : r.connection ? 'Reconectar' : 'Conectar sensor'}</button>${riders.length > 1 ? `<button class="remove-btn" data-action="remove" data-id="${r.id}" aria-label="Remover ${esc(r.name || 'ciclista')}">×</button>` : ''}</div>${r.error ? `<p class="field-error">${esc(r.error)}</p>` : ''}</article>`).join('')}</div>
+      <div class="rider-list">${riders.map((r,i) => `<article class="rider-card" data-rider-id="${r.id}" style="--rider:${colors[i]}"><div class="rider-number">0${i+1}</div><div class="rider-fields"><label>Nome do ciclista<input data-id="${r.id}" data-field="name" maxlength="24" placeholder="Ex.: Ana" value="${esc(r.name)}"></label><label>Circunferência da roda <span>mm</span><input data-id="${r.id}" data-field="circumferenceMm" type="number" min="1000" max="4000" step="1" value="${r.circumferenceMm}"></label></div><div class="connection"><span class="status ${r.connection?.connected ? (r.hasData ? 'ok':'waiting') : 'off'}">${r.connection?.connected ? (r.hasData ? '● Pronto':'● Aguardando pedalada') : '○ Desconectado'}</span><button class="small-btn" data-action="${r.connection ? 'reconnect':'connect'}" data-id="${r.id}">${r.connection?.connected ? 'Conectado' : r.connection ? 'Reconectar' : 'Conectar sensor'}</button>${riders.length > 1 ? `<button class="remove-btn" data-action="remove" data-id="${r.id}" aria-label="Remover ${esc(r.name || 'ciclista')}">×</button>` : ''}</div>${r.error ? `<p class="field-error">${esc(r.error)}</p>` : ''}</article>`).join('')}</div>
       ${riders.length < 3 ? '<button class="add-btn" data-action="add">＋ Adicionar ciclista</button>' : ''}<p class="helper">Cada bicicleta precisa do seu próprio CYCPLUS S3. Pedale um pouco após conectar para confirmar a leitura.</p></section>
       <section class="panel settings-panel"><div class="panel-heading"><div><span class="step">02</span><h2>Desafio</h2></div><span class="meta">CONFIGURAÇÃO</span></div><div class="settings-body"><label>Distância de cada volta <span>metros</span><input id="lapDistance" type="number" min="1" step="1" value="${config.lapDistanceM}"></label><label>Quantidade de voltas<input id="lapCount" type="number" min="1" step="1" value="${config.lapCount}"></label><div class="goal-card"><span>DISTÂNCIA TOTAL</span><strong>${formatDistance(config.lapDistanceM * config.lapCount)}</strong><small>por ciclista até a chegada</small></div></div><div class="start-area"><p id="setup-error" class="field-error"></p><button class="start-btn" data-action="start">INICIAR CORRIDA <span>→</span></button><small>O primeiro a completar a meta vence.</small></div></section></div><footer class="footer">BIKE PLAY <span>·</span> PEDALE. DISPUTE. VENÇA.</footer></main>`;
 }
@@ -39,6 +40,21 @@ function trackHtml() {
 function render() {
   app.innerHTML = stage === 'setup' ? setupHtml() : trackHtml();
   if (stage === 'race' || stage === 'countdown') renderRaceData();
+}
+
+function updateSetupConnection(r) {
+  const card = [...document.querySelectorAll('[data-rider-id]')].find(el => el.dataset.riderId === r.id);
+  if (!card) return;
+  const status = card.querySelector('.status');
+  const connected = !!r.connection?.connected;
+  status.className = `status ${connected ? (r.hasData ? 'ok' : 'waiting') : 'off'}`;
+  status.textContent = connected ? (r.hasData ? '● Pronto' : '● Aguardando pedalada') : '○ Desconectado';
+  const button = card.querySelector('.small-btn');
+  button.textContent = connected ? 'Conectado' : r.connection ? 'Reconectar' : 'Conectar sensor';
+  button.dataset.action = r.connection ? 'reconnect' : 'connect';
+  let error = card.querySelector('.field-error');
+  if (r.error && !error) { error = document.createElement('p'); error.className = 'field-error'; card.append(error); }
+  if (error) error.textContent = r.error;
 }
 
 function renderRaceData() {
@@ -61,6 +77,13 @@ function renderRaceData() {
     const fresh = Date.now() - (lastReceived.get(r.id) || 0) < 3000;
     return `<div class="leader" style="--rider:${colors[index]}"><div class="leader-head"><span class="place">${String(rank+1).padStart(2,'0')}</span><div><strong>${esc(r.name)}</strong><small>${!r.connected ? 'Sensor desconectado' : !fresh && stage === 'race' ? 'Aguardando pedalada' : `Volta ${progress.lap} de ${race.lapCount}`}</small></div><b>${(fresh ? r.speedKmh : 0).toLocaleString('pt-BR',{maximumFractionDigits:1})}<small> km/h</small></b></div><div class="progress"><span style="width:${progress.totalFraction*100}%"></span></div><div class="leader-foot"><span>${formatDistance(r.distanceMm/1000)} percorridos</span><span>${Math.floor(progress.totalFraction*100)}%</span></div>${!r.connected ? `<button class="small-btn reconnect-race" data-action="reconnect" data-id="${r.id}">Reconectar sensor</button>` : ''}</div>`;
   }).join('');
+  ranked.forEach((r, index) => {
+    if (!r.error) return;
+    const message = document.createElement('p');
+    message.className = 'field-error';
+    message.textContent = r.error;
+    board.children[index].append(message);
+  });
 }
 
 function updateConfigFromInputs() {
@@ -72,24 +95,31 @@ function updateConfigFromInputs() {
 }
 
 async function connectRider(r) {
+  if (pairing || !riders.includes(r)) return;
+  pairing = true;
   r.error = '';
   try {
     if (r.connection) { await r.connection.reconnect(); if (race) race=setRiderConnected(race,r.id,true); }
-    else r.connection = await connectCycplus(
+    else {
+      const connection = await connectCycplus(
       sample => {
         r.latestSample = sample; r.hasData = true; lastReceived.set(r.id,Date.now());
         if (stage === 'race' && race && !race.winnerId) {
           race = applyWheelSample(race,r.id,sample);
           if (race.winnerId) render(); else renderRaceData();
-        } else if (stage === 'setup') render();
+        } else if (stage === 'setup') updateSetupConnection(r);
       },
-      () => { r.hasData=false; if (race) race=setRiderConnected(race,r.id,false); if (stage === 'setup' || stage === 'race') render(); },
-      message => { r.error=message; if (stage === 'setup') render(); else alert(message); },
+      () => { r.hasData=false; r.latestSample=null; if (race) race=setRiderConnected(race,r.id,false); if (stage === 'setup') updateSetupConnection(r); else render(); },
+      message => { r.error=message; if (stage === 'setup') updateSetupConnection(r); else alert(message); },
       navigator.bluetooth,
       riders.filter(other => other !== r && other.connection).map(other => other.connection.deviceId)
     );
+      if (!riders.includes(r)) { connection.disconnect(); return; }
+      r.connection = connection;
+    }
     render();
-  } catch (error) { r.error = error?.message || 'Não foi possível conectar o sensor.'; render(); }
+  } catch (error) { r.error = error?.message || 'Não foi possível conectar o sensor.'; if (stage === 'setup') updateSetupConnection(r); else render(); }
+  finally { pairing = false; }
 }
 
 function startRace() {
@@ -103,7 +133,6 @@ function startRace() {
     countdown--;
     if (countdown <= 0) {
       clearInterval(timer);
-      for (const r of riders) if (r.latestSample) race=applyWheelSample(race,r.id,r.latestSample);
       stage='race';
     }
     render();
