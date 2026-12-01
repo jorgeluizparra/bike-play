@@ -1,0 +1,18 @@
+[
+  {
+    "author": "Jorge Parra",
+    "milestone": "Atualização de produtos",
+    "description": "Atualiza a API de produtos",
+    "lambdas": ["products/apis/get.ts"],
+    "frontends": ["root"]
+  },
+  {
+    "author": "Ana Silva",
+    "milestone": "Atualização de usuários",
+    "description": "Atualiza o módulo de usuários e publica o app",
+    "lambdas": ["users/*"],
+    "removedLambdas": ["users/apis/old/get.ts"],
+    "frontends": ["app"],
+    "removedFrontends": ["old-site"]
+  }
+]

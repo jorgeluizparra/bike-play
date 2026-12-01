@@ -1,0 +1,58 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - heading "Devices" [level=1] [ref=e4]
+    - generic [ref=e5]:
+      - button "Start Scan" [ref=e7]
+      - table [ref=e9]:
+        - rowgroup [ref=e10]:
+          - row [ref=e11]:
+            - columnheader "Name" [ref=e12]
+            - columnheader "Address" [ref=e13]
+            - columnheader "Latest RSSI" [ref=e14]
+            - columnheader "Services" [ref=e15]
+            - columnheader "Manufacturer Data" [ref=e16]
+            - columnheader "GATT Connection State" [ref=e17]
+            - columnheader [ref=e18]
+        - rowgroup [ref=e31]:
+          - row [ref=e32]:
+            - cell "Unknown or Unsupported Device (3B:31:0B:C0:2A:9A)" [ref=e33]
+            - cell "3B:31:0B:C0:2A:9A" [ref=e34]
+            - cell "-83" [ref=e35]
+            - cell [ref=e36]
+            - cell [ref=e37]
+            - cell "Not Connected" [ref=e38]
+            - cell "Inspect Forget" [ref=e39]:
+              - generic [ref=e40] [cursor=pointer]: Inspect
+              - generic [ref=e41] [cursor=pointer]: Forget
+          - row [ref=e42]:
+            - cell "Unknown or Unsupported Device (30:05:5E:8F:01:AE)" [ref=e43]
+            - cell "30:05:5E:8F:01:AE" [ref=e44]
+            - cell "-69" [ref=e45]
+            - cell [ref=e46]
+            - cell [ref=e47]
+            - cell "Not Connected" [ref=e48]
+            - cell "Inspect Forget" [ref=e49]:
+              - generic [ref=e50] [cursor=pointer]: Inspect
+              - generic [ref=e51] [cursor=pointer]: Forget
+          - row [ref=e52]:
+            - cell "Unknown or Unsupported Device (00:25:57:05:D8:83)" [ref=e53]
+            - cell "00:25:57:05:D8:83" [ref=e54]
+            - cell "-54" [ref=e55]
+            - cell [ref=e56]
+            - cell [ref=e57]
+            - cell "Not Connected" [ref=e58]
+            - cell "Inspect Forget" [ref=e59]:
+              - generic [ref=e60] [cursor=pointer]: Inspect
+              - generic [ref=e61] [cursor=pointer]: Forget
+  - complementary [ref=e19]:
+    - generic [ref=e20]:
+      - heading "Bluetooth Internals" [level=1] [ref=e22]
+      - navigation [ref=e23]:
+        - tablist [ref=e24]:
+          - listitem [ref=e25]:
+            - button "Adapter" [ref=e26] [cursor=pointer]
+          - listitem [ref=e27]:
+            - button "Devices" [ref=e28] [cursor=pointer]
+          - listitem [ref=e29]:
+            - button "Debug Logs" [ref=e30] [cursor=pointer]

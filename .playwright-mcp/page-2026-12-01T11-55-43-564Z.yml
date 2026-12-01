@@ -1,0 +1,38 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - heading "CYCPLUS S3 32017" [level=1] [ref=e76]
+    - generic [ref=e78]:
+      - generic [ref=e79]:
+        - button "Disconnect" [ref=e80]
+        - button "Forget" [ref=e81]
+      - heading "Status" [level=3] [ref=e82]
+      - group [ref=e85]:
+        - generic [ref=e86]:
+          - generic [ref=e87]: "Name:"
+          - generic [ref=e88]: CYCPLUS S3 32017
+        - generic [ref=e89]:
+          - generic [ref=e90]: "Address:"
+          - generic [ref=e91]: DF:4C:D1:B0:AE:3A
+        - generic [ref=e92]:
+          - generic [ref=e93]: "GATT Connected:"
+          - generic [ref=e94]: Connected
+        - generic [ref=e95]:
+          - generic [ref=e96]: "Latest RSSI:"
+          - generic [ref=e97]: "-62"
+        - generic [ref=e98]: "Services:"
+        - generic [ref=e100]: "Manufacturer Data:"
+      - heading "Services" [level=3] [ref=e102]
+  - complementary [ref=e19]:
+    - generic [ref=e20]:
+      - heading "Bluetooth Internals" [level=1] [ref=e22]
+      - navigation [ref=e23]:
+        - tablist [ref=e24]:
+          - listitem [ref=e25]:
+            - button "Adapter" [ref=e26] [cursor=pointer]
+          - listitem [ref=e27]:
+            - button "Devices" [ref=e28] [cursor=pointer]
+          - listitem [ref=e29]:
+            - button "Debug Logs" [ref=e30] [cursor=pointer]
+          - listitem [ref=e105]:
+            - button "CYCPLUS S3 32017" [ref=e106] [cursor=pointer]

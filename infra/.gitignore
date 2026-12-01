@@ -1,0 +1,6 @@
+/bin/
+/node_modules/
+/envs/
+/frontend/app/
+/.nanoapp-local*
+/.nanoapp-local-*/

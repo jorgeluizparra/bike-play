@@ -1,0 +1,11 @@
+[
+  {
+    "author": "Jorge Parra",
+    "milestone": "MVP",
+    "description": "In this first release we are deploying the functionality to connect multiple from 1 to 3 devices",
+    "lambdas": [],
+    "removedLambdas": [],
+    "frontends": ["root"],
+    "removedFrontends": []
+  }
+]

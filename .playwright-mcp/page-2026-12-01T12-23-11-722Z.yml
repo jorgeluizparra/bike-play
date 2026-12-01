@@ -1,0 +1,44 @@
+- main [ref=f2e111]:
+  - generic [ref=f2e112]:
+    - generic [ref=f2e113]:
+      - generic [ref=f2e114]: ↗
+      - generic [ref=f2e115]: BIKEPLAY
+    - generic [ref=f2e116]: PREPARANDO LARGADA
+  - generic [ref=f2e118]:
+    - generic [ref=f2e119]:
+      - generic [ref=f2e120]: O CIRCUITO
+      - heading "Cada volta conta." [level=1] [ref=f2e121]
+    - generic [ref=f2e122]:
+      - generic [ref=f2e123]: META DA CORRIDA
+      - strong [ref=f2e124]: 1 m
+      - generic [ref=f2e125]: 1 volta de 1 m
+  - generic [ref=f2e126]:
+    - generic [ref=f2e127]:
+      - generic [ref=f2e128]:
+        - generic [ref=f2e129]: VISTA DA PISTA
+        - generic [ref=f2e130]: LINHA DE CHEGADA ▨
+      - img "Circuito visto de cima" [ref=f2e131]:
+        - generic [ref=f2e142]: BIKE PLAY
+        - generic [ref=f2e143]: "1"
+      - generic [ref=f2e147]:
+        - generic [ref=f2e148]: ● SENSOR BLE ATIVO
+        - generic [ref=f2e149]: 1 CICLISTA
+    - complementary [ref=f2e150]:
+      - generic [ref=f2e151]:
+        - generic [ref=f2e152]: CLASSIFICAÇÃO
+        - generic [ref=f2e153]: ↗
+      - generic [ref=f2e155]:
+        - generic [ref=f2e156]:
+          - generic [ref=f2e157]: "01"
+          - generic [ref=f2e158]:
+            - strong [ref=f2e159]: Jorge
+            - generic [ref=f2e160]: Volta 1 de 1
+          - generic [ref=f2e161]: 0 km/h
+        - generic [ref=f2e163]:
+          - generic [ref=f2e164]: 0 m percorridos
+          - generic [ref=f2e165]: 0%
+      - button "↺ Nova corrida" [ref=f2e166] [cursor=pointer]
+  - generic [ref=f2e168]:
+    - text: PREPARE-SE
+    - strong [ref=f2e169]: "3"
+    - text: A largada está chegando

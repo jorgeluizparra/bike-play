@@ -1,0 +1,250 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - heading "CYCPLUS S3 32017" [level=1] [ref=e76]
+    - generic [ref=e78]:
+      - generic [ref=e79]:
+        - button "Disconnect" [ref=e80]
+        - button "Forget" [ref=e81]
+      - heading "Status" [level=3] [ref=e82]
+      - group [ref=e85]:
+        - generic [ref=e107]:
+          - generic [ref=e108]: "Name:"
+          - generic [ref=e109]: CYCPLUS S3 32017
+        - generic [ref=e110]:
+          - generic [ref=e111]: "Address:"
+          - generic [ref=e112]: DF:4C:D1:B0:AE:3A
+        - generic [ref=e113]:
+          - generic [ref=e114]: "GATT Connected:"
+          - generic [ref=e115]: Connected
+        - generic [ref=e116]:
+          - generic [ref=e117]: "Latest RSSI:"
+          - generic [ref=e118]: "-62"
+        - generic [ref=e119]:
+          - generic [ref=e120]: "Services:"
+          - generic [ref=e121]: 00001800-0000-1000-8000-00805f9b34fb, 00001801-0000-1000-8000-00805f9b34fb, 0000180a-0000-1000-8000-00805f9b34fb, 0000180f-0000-1000-8000-00805f9b34fb, 00001816-0000-1000-8000-00805f9b34fb, 6e400001-b5a3-f393-e0a9-e50e24dcca9e
+        - generic [ref=e122]: "Manufacturer Data:"
+      - heading "Services" [level=3] [ref=e102]
+      - generic [ref=e124]:
+        - generic [ref=e126]:
+          - generic [ref=e128] [cursor=pointer]:
+            - generic [ref=e129]: "Service:"
+            - generic [ref=e130]: 6e400001-b5a3-f393-e0a9-e50e24dcca9e
+          - generic [ref=e131]:
+            - heading "Service Info" [level=4] [ref=e132]
+            - group [ref=e134]:
+              - generic [ref=e135]:
+                - generic [ref=e136]: "ID:"
+                - generic [ref=e137]: DF:4C:D1:B0:AE:3A/6e400001-b5a3-f393-e0a9-e50e24dcca9e_0021
+              - generic [ref=e138]:
+                - generic [ref=e139]: "UUID:"
+                - generic [ref=e140]: 6e400001-b5a3-f393-e0a9-e50e24dcca9e
+              - generic [ref=e141]:
+                - generic [ref=e142]: "Type:"
+                - generic [ref=e143]: Primary
+            - heading "Characteristics" [level=4] [ref=e144]
+        - generic [ref=e147]:
+          - generic [ref=e149] [cursor=pointer]:
+            - generic [ref=e150]: "Service:"
+            - generic [ref=e151]: 0000180a-0000-1000-8000-00805f9b34fb
+          - generic [ref=e152]:
+            - heading "Service Info" [level=4] [ref=e153]
+            - group [ref=e155]:
+              - generic [ref=e156]:
+                - generic [ref=e157]: "ID:"
+                - generic [ref=e158]: DF:4C:D1:B0:AE:3A/0000180a-0000-1000-8000-00805f9b34fb_001a
+              - generic [ref=e159]:
+                - generic [ref=e160]: "UUID:"
+                - generic [ref=e161]: 0000180a-0000-1000-8000-00805f9b34fb
+              - generic [ref=e162]:
+                - generic [ref=e163]: "Type:"
+                - generic [ref=e164]: Primary
+            - heading "Characteristics" [level=4] [ref=e165]
+        - generic [ref=e168]:
+          - generic [ref=e170] [cursor=pointer]:
+            - generic [ref=e171]: "Service:"
+            - generic [ref=e172]: 00001801-0000-1000-8000-00805f9b34fb
+          - generic [ref=e173]:
+            - heading "Service Info" [level=4] [ref=e174]
+            - group [ref=e176]:
+              - generic [ref=e177]:
+                - generic [ref=e178]: "ID:"
+                - generic [ref=e179]: DF:4C:D1:B0:AE:3A/00001801-0000-1000-8000-00805f9b34fb_000a
+              - generic [ref=e180]:
+                - generic [ref=e181]: "UUID:"
+                - generic [ref=e182]: 00001801-0000-1000-8000-00805f9b34fb
+              - generic [ref=e183]:
+                - generic [ref=e184]: "Type:"
+                - generic [ref=e185]: Primary
+            - heading "Characteristics" [level=4] [ref=e186]
+        - generic [ref=e189]:
+          - generic [ref=e191] [cursor=pointer]:
+            - generic [ref=e192]: "Service:"
+            - generic [ref=e193]: 0000180f-0000-1000-8000-00805f9b34fb
+          - generic [ref=e194]:
+            - heading "Service Info" [level=4] [ref=e195]
+            - group [ref=e197]:
+              - generic [ref=e198]:
+                - generic [ref=e199]: "ID:"
+                - generic [ref=e200]: DF:4C:D1:B0:AE:3A/0000180f-0000-1000-8000-00805f9b34fb_0016
+              - generic [ref=e201]:
+                - generic [ref=e202]: "UUID:"
+                - generic [ref=e203]: 0000180f-0000-1000-8000-00805f9b34fb
+              - generic [ref=e204]:
+                - generic [ref=e205]: "Type:"
+                - generic [ref=e206]: Primary
+            - heading "Characteristics" [level=4] [ref=e207]
+        - generic [ref=e210]:
+          - generic [ref=e212] [cursor=pointer]:
+            - generic [ref=e213]: "Service:"
+            - generic [ref=e214]: 00001816-0000-1000-8000-00805f9b34fb
+          - generic [ref=e215]:
+            - heading "Service Info" [level=4] [ref=e216]
+            - group [ref=e218]:
+              - generic [ref=e219]:
+                - generic [ref=e220]: "ID:"
+                - generic [ref=e221]: DF:4C:D1:B0:AE:3A/00001816-0000-1000-8000-00805f9b34fb_000b
+              - generic [ref=e222]:
+                - generic [ref=e223]: "UUID:"
+                - generic [ref=e224]: 00001816-0000-1000-8000-00805f9b34fb
+              - generic [ref=e225]:
+                - generic [ref=e226]: "Type:"
+                - generic [ref=e227]: Primary
+            - heading "Characteristics" [level=4] [ref=e228]
+            - generic [ref=e252]:
+              - generic [ref=e254]:
+                - generic [ref=e256] [cursor=pointer]:
+                  - generic [ref=e257]: "Characteristic:"
+                  - generic [ref=e258]: 00002a55-0000-1000-8000-00805f9b34fb
+                - generic [ref=e259]:
+                  - heading "Characteristic Info" [level=4] [ref=e260]
+                  - group [ref=e262]:
+                    - generic [ref=e263]:
+                      - generic [ref=e264]: "ID:"
+                      - generic [ref=e265]: DF:4C:D1:B0:AE:3A/00001816-0000-1000-8000-00805f9b34fb_000b/00002a55-0000-1000-8000-00805f9b34fb_0013
+                    - generic [ref=e266]:
+                      - generic [ref=e267]: "UUID:"
+                      - generic [ref=e268]: 00002a55-0000-1000-8000-00805f9b34fb
+                  - heading [level=4] [ref=e269]:
+                    - text: Properties
+                    - button "Show All" [ref=e270]
+                  - group [ref=e272]:
+                    - generic [ref=e273]: "Write:"
+                    - generic [ref=e276]: "Indicate:"
+                  - heading "Value" [level=4] [ref=e279]
+                  - generic [ref=e280]:
+                    - generic [ref=e281]:
+                      - textbox [ref=e282]
+                      - combobox [ref=e283]:
+                        - option "Hexadecimal" [selected]
+                        - option "UTF-8"
+                        - option "Decimal"
+                    - button "Write" [ref=e285]
+                  - heading "Descriptors" [level=4] [ref=e286]
+              - generic [ref=e289]:
+                - generic [ref=e291] [cursor=pointer]:
+                  - generic [ref=e292]: "Characteristic:"
+                  - generic [ref=e293]: 00002a5b-0000-1000-8000-00805f9b34fb
+                - generic [ref=e294]:
+                  - heading "Characteristic Info" [level=4] [ref=e295]
+                  - group [ref=e297]:
+                    - generic [ref=e298]:
+                      - generic [ref=e299]: "ID:"
+                      - generic [ref=e300]: DF:4C:D1:B0:AE:3A/00001816-0000-1000-8000-00805f9b34fb_000b/00002a5b-0000-1000-8000-00805f9b34fb_000c
+                    - generic [ref=e301]:
+                      - generic [ref=e302]: "UUID:"
+                      - generic [ref=e303]: 00002a5b-0000-1000-8000-00805f9b34fb
+                  - heading [level=4] [ref=e304]:
+                    - text: Properties
+                    - button "Show All" [ref=e305]
+                  - group [ref=e307]:
+                    - generic [ref=e308]: "Notify:"
+                  - heading "Value" [level=4] [ref=e311]
+                  - heading "Value cannot be read or written" [level=3] [ref=e313]
+                  - heading "Descriptors" [level=4] [ref=e314]
+              - generic [ref=e317]:
+                - generic [ref=e319] [cursor=pointer]:
+                  - generic [ref=e320]: "Characteristic:"
+                  - generic [ref=e321]: 00002a5c-0000-1000-8000-00805f9b34fb
+                - generic [ref=e322]:
+                  - heading "Characteristic Info" [level=4] [ref=e323]
+                  - group [ref=e325]:
+                    - generic [ref=e326]:
+                      - generic [ref=e327]: "ID:"
+                      - generic [ref=e328]: DF:4C:D1:B0:AE:3A/00001816-0000-1000-8000-00805f9b34fb_000b/00002a5c-0000-1000-8000-00805f9b34fb_000f
+                    - generic [ref=e329]:
+                      - generic [ref=e330]: "UUID:"
+                      - generic [ref=e331]: 00002a5c-0000-1000-8000-00805f9b34fb
+                  - heading [level=4] [ref=e332]:
+                    - text: Properties
+                    - button "Show All" [ref=e333]
+                  - group [ref=e335]:
+                    - generic [ref=e336]: "Read:"
+                  - heading "Value" [level=4] [ref=e339]
+                  - generic [ref=e340]:
+                    - generic [ref=e341]:
+                      - textbox [ref=e342]
+                      - combobox [ref=e343]:
+                        - option "Hexadecimal" [selected]
+                        - option "UTF-8"
+                        - option "Decimal"
+                    - button "Read" [ref=e345]
+                  - heading "Descriptors" [level=4] [ref=e346]
+              - generic [ref=e349]:
+                - generic [ref=e351] [cursor=pointer]:
+                  - generic [ref=e352]: "Characteristic:"
+                  - generic [ref=e353]: 00002a5d-0000-1000-8000-00805f9b34fb
+                - generic [ref=e354]:
+                  - heading "Characteristic Info" [level=4] [ref=e355]
+                  - group [ref=e357]:
+                    - generic [ref=e358]:
+                      - generic [ref=e359]: "ID:"
+                      - generic [ref=e360]: DF:4C:D1:B0:AE:3A/00001816-0000-1000-8000-00805f9b34fb_000b/00002a5d-0000-1000-8000-00805f9b34fb_0011
+                    - generic [ref=e361]:
+                      - generic [ref=e362]: "UUID:"
+                      - generic [ref=e363]: 00002a5d-0000-1000-8000-00805f9b34fb
+                  - heading [level=4] [ref=e364]:
+                    - text: Properties
+                    - button "Show All" [ref=e365]
+                  - group [ref=e367]:
+                    - generic [ref=e368]: "Read:"
+                  - heading "Value" [level=4] [ref=e371]
+                  - generic [ref=e372]:
+                    - generic [ref=e373]:
+                      - textbox [ref=e374]
+                      - combobox [ref=e375]:
+                        - option "Hexadecimal" [selected]
+                        - option "UTF-8"
+                        - option "Decimal"
+                    - button "Read" [ref=e377]
+                  - heading "Descriptors" [level=4] [ref=e378]
+        - generic [ref=e231]:
+          - generic [ref=e233] [cursor=pointer]:
+            - generic [ref=e234]: "Service:"
+            - generic [ref=e235]: 00001800-0000-1000-8000-00805f9b34fb
+          - generic [ref=e236]:
+            - heading "Service Info" [level=4] [ref=e237]
+            - group [ref=e239]:
+              - generic [ref=e240]:
+                - generic [ref=e241]: "ID:"
+                - generic [ref=e242]: DF:4C:D1:B0:AE:3A/00001800-0000-1000-8000-00805f9b34fb_0001
+              - generic [ref=e243]:
+                - generic [ref=e244]: "UUID:"
+                - generic [ref=e245]: 00001800-0000-1000-8000-00805f9b34fb
+              - generic [ref=e246]:
+                - generic [ref=e247]: "Type:"
+                - generic [ref=e248]: Primary
+            - heading "Characteristics" [level=4] [ref=e249]
+  - complementary [ref=e19]:
+    - generic [ref=e20]:
+      - heading "Bluetooth Internals" [level=1] [ref=e22]
+      - navigation [ref=e23]:
+        - tablist [ref=e24]:
+          - listitem [ref=e25]:
+            - button "Adapter" [ref=e26] [cursor=pointer]
+          - listitem [ref=e27]:
+            - button "Devices" [ref=e28] [cursor=pointer]
+          - listitem [ref=e29]:
+            - button "Debug Logs" [ref=e30] [cursor=pointer]
+          - listitem [ref=e105]:
+            - button "CYCPLUS S3 32017" [ref=e106] [cursor=pointer]

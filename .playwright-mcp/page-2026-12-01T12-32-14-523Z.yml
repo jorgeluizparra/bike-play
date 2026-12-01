@@ -1,0 +1,61 @@
+- main [ref=f7e3]:
+  - generic [ref=f7e4]:
+    - generic [ref=f7e5]:
+      - generic [ref=f7e6]: ↗
+      - generic [ref=f7e7]: BIKEPLAY
+    - generic [ref=f7e8]: CORRIDA LOCAL · ATÉ 3 BIKES
+  - generic [ref=f7e9]:
+    - generic [ref=f7e10]: PREPARE A LARGADA
+    - heading [level=1] [ref=f7e12]:
+      - text: A pista espera por
+      - emphasis [ref=f7e13]: vocês.
+    - paragraph [ref=f7e14]: Conecte os sensores, ajuste o desafio e veja cada pedalada virar distância na pista.
+  - generic [ref=f7e15]:
+    - generic [ref=f7e16]:
+      - generic [ref=f7e17]:
+        - generic [ref=f7e18]:
+          - generic [ref=f7e19]: "01"
+          - heading "Ciclistas" [level=2] [ref=f7e20]
+        - generic [ref=f7e21]: 1 / 3
+      - article [ref=f7e23]:
+        - generic [ref=f7e24]: "01"
+        - generic [ref=f7e25]:
+          - generic [ref=f7e26]:
+            - text: Nome do ciclista
+            - textbox "Nome do ciclista" [ref=f7e27]:
+              - /placeholder: "Ex.: Ana"
+              - text: Ana
+          - generic [ref=f7e28]:
+            - text: Circunferência da roda
+            - generic [ref=f7e29]: mm
+            - spinbutton "Circunferência da roda mm" [ref=f7e30]: "2300"
+        - generic [ref=f7e31]:
+          - generic [ref=f7e32]: ○ Desconectado
+          - button "Conectar sensor" [ref=f7e33] [cursor=pointer]
+      - button "＋ Adicionar ciclista" [ref=f7e34] [cursor=pointer]
+      - paragraph [ref=f7e35]: Cada bicicleta precisa do seu próprio CYCPLUS S3. Pedale um pouco após conectar para confirmar a leitura.
+    - generic [ref=f7e36]:
+      - generic [ref=f7e37]:
+        - generic [ref=f7e38]:
+          - generic [ref=f7e39]: "02"
+          - heading "Desafio" [level=2] [ref=f7e40]
+        - generic [ref=f7e41]: CONFIGURAÇÃO
+      - generic [ref=f7e42]:
+        - generic [ref=f7e43]:
+          - text: Distância de cada volta
+          - generic [ref=f7e44]: metros
+          - spinbutton "Distância de cada volta metros" [ref=f7e45]: "10"
+        - generic [ref=f7e46]:
+          - text: Quantidade de voltas
+          - spinbutton "Quantidade de voltas" [ref=f7e47]: "1"
+        - generic [ref=f7e48]:
+          - generic [ref=f7e49]: DISTÂNCIA TOTAL
+          - strong [ref=f7e50]: 10 m
+          - generic [ref=f7e51]: por ciclista até a chegada
+      - generic [ref=f7e52]:
+        - paragraph
+        - button "INICIAR CORRIDA →" [ref=f7e53] [cursor=pointer]:
+          - text: INICIAR CORRIDA
+          - generic [ref=f7e54]: →
+        - generic [ref=f7e55]: O primeiro a completar a meta vence.
+  - generic [ref=f7e56]: BIKE PLAY · PEDALE. DISPUTE. VENÇA.

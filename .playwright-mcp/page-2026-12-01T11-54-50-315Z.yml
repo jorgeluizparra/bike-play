@@ -1,0 +1,28 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - heading "Devices" [level=1] [ref=e4]
+    - generic [ref=e5]:
+      - button "Start Scan" [ref=e7]
+      - table [ref=e9]:
+        - rowgroup [ref=e10]:
+          - row [ref=e11]:
+            - columnheader "Name" [ref=e12]
+            - columnheader "Address" [ref=e13]
+            - columnheader "Latest RSSI" [ref=e14]
+            - columnheader "Services" [ref=e15]
+            - columnheader "Manufacturer Data" [ref=e16]
+            - columnheader "GATT Connection State" [ref=e17]
+            - columnheader [ref=e18]
+        - rowgroup
+  - complementary [ref=e19]:
+    - generic [ref=e20]:
+      - heading "Bluetooth Internals" [level=1] [ref=e22]
+      - navigation [ref=e23]:
+        - tablist [ref=e24]:
+          - listitem [ref=e25]:
+            - button "Adapter" [ref=e26] [cursor=pointer]
+          - listitem [ref=e27]:
+            - button "Devices" [ref=e28] [cursor=pointer]
+          - listitem [ref=e29]:
+            - button "Debug Logs" [ref=e30] [cursor=pointer]

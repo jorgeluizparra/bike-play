@@ -1,0 +1,28 @@
+{
+  "name": "bike-play",
+  "main": "index.ts",
+  "scripts": {
+    "up": "pulumi up --yes --stack dev --skip-preview"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.164",
+    "@types/node": "^26.6.10",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@aws-sdk/client-acm": "^3.1175.0",
+    "@aws-sdk/client-cloudfront": "^3.1175.0",
+    "@aws-sdk/client-cognito-identity-provider": "^3.1178.0",
+    "@aws-sdk/client-dynamodb": "^3.1178.0",
+    "@aws-sdk/client-lambda": "^3.1175.0",
+    "@aws-sdk/client-route-53": "^3.1175.0",
+    "@aws-sdk/client-s3": "^3.1175.0",
+    "@aws-sdk/lib-dynamodb": "^3.1178.0",
+    "@pulumi/aws": "^7.55.0",
+    "@pulumi/pulumi": "^3.113.0",
+    "aws-lambda": "^1.0.7",
+    "zod": "^4.6.7",
+    "@jorgeluizalvesparra/nanoapp": "1.1.0"
+  },
+  "private": true
+}

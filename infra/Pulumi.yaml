@@ -1,0 +1,11 @@
+name: bike-play
+description: Projeto Pulumi que usa o nanoapp
+runtime:
+  name: nodejs
+  options:
+    packagemanager: npm
+config:
+  pulumi:tags:
+    value:
+      pulumi:template: typescript
+  aws:region: us-east-1
